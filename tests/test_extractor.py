@@ -15,9 +15,9 @@ from web_info_extractor import (
 
 
 def test_title_and_ordered_links():
-    html = '''<title>Example Page</title><a href="/docs">Docs</a>
+    html = """<title>Example Page</title><a href="/docs">Docs</a>
     <a href="https://example.com/about">About</a><a href="/docs">Again</a>
-    <a href="//other.test/path">Other</a>'''
+    <a href="//other.test/path">Other</a>"""
     result = parse_html(html, "https://example.com/")
     assert result.title == "Example Page"
     assert result.links == [
@@ -29,9 +29,9 @@ def test_title_and_ordered_links():
 
 
 def test_missing_title_and_invalid_links():
-    html = '''<a>Missing</a><a href="">Empty</a><a href="  ">Space</a>
+    html = """<a>Missing</a><a href="">Empty</a><a href="  ">Space</a>
     <a href="mailto:a@b.test">Mail</a><a href="javascript:void(0)">JS</a>
-    <a href="ftp://example.com">FTP</a><a href="http://[broken">Bad</a>'''
+    <a href="ftp://example.com">FTP</a><a href="http://[broken">Bad</a>"""
     assert parse_html(html, "https://example.com/") == PageInfo("", [])
 
 
@@ -55,7 +55,9 @@ def test_request_uses_timeout_and_redirect_base(monkeypatch):
     assert result == PageInfo("X", ["https://example.com/final/child"])
 
 
-@pytest.mark.parametrize("error", [requests.Timeout("late"), requests.ConnectionError("offline")])
+@pytest.mark.parametrize(
+    "error", [requests.Timeout("late"), requests.ConnectionError("offline")]
+)
 def test_network_failure(monkeypatch, error):
     monkeypatch.setattr(requests, "get", Mock(side_effect=error))
     with pytest.raises(ExtractionError, match="Could not fetch"):
@@ -96,6 +98,8 @@ def test_cli_success(monkeypatch, capsys, links):
 
 def test_cli_failure(monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["web-info-extractor", "https://example.com/"])
-    monkeypatch.setattr(WebInfoExtractor, "extract", Mock(side_effect=ExtractionError("failed")))
+    monkeypatch.setattr(
+        WebInfoExtractor, "extract", Mock(side_effect=ExtractionError("failed"))
+    )
     assert main() == 1
     assert capsys.readouterr().err == "Error: failed\n"
