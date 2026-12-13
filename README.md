@@ -30,5 +30,3 @@ uv run pre-commit install
 uv run pre-commit run --all-files
 ```
 
-Codex assisted implementation, tests, and configuration. Verification uses offline
-HTTP mocks, coverage measurement, linting, and a real-page smoke run.
