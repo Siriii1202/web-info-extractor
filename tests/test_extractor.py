@@ -53,7 +53,7 @@ def test_request_uses_timeout_and_redirect_base(monkeypatch):
     get.assert_called_once_with(
         "https://example.com/start",
         headers={
-            "User-Agent": "WebInfoExtractor/0.1.0 (contact: luoxiruiii@outlook.com)"
+            "User-Agent": "WebInfoExtractor/0.1.0 (+https://github.com/Siriii1202/web-info-extractor/issues)"
         },
         timeout=3,
     )

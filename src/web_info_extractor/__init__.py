@@ -66,7 +66,7 @@ class WebInfoExtractor:
                 url,
                 headers={
                     "User-Agent": (
-                        "WebInfoExtractor/0.1.0 (contact: luoxiruiii@outlook.com)"
+                        "WebInfoExtractor/0.1.0 (+https://github.com/Siriii1202/web-info-extractor/issues)"
                     )
                 },
                 timeout=self.timeout,
