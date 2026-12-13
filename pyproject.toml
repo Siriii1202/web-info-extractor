@@ -1,7 +1,7 @@
 [project]
 name = "web-info-extractor"
 version = "0.1.0"
-description = "Add your description here"
+description = "Extract page titles and unique HTTP links from HTML"
 readme = "README.md"
 authors = [
     { name = "Siriii1202", email = "luoxiruiii@outlook.com" }
@@ -19,8 +19,16 @@ web-info-extractor = "web_info_extractor:main"
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
 
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
 [dependency-groups]
 dev = [
+    "pre-commit>=4.6.2",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
+    "ruff>=0.17.7",
 ]

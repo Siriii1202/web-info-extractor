@@ -8,3 +8,9 @@ wheels/
 
 # Virtual environments
 .venv
+# Local verification outputs
+.coverage
+coverage.json
+htmlcov/
+.pytest_cache/
+.ruff_cache/
