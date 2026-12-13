@@ -7,6 +7,9 @@ are resolved against the final response URL, preserving first appearance order.
 
 Requires Python 3.10+ and uv.
 
+For Python 3.10 on Windows with non-ASCII directory names, first set
+`$env:PYTHONUTF8 = "1"` in PowerShell (or `set PYTHONUTF8=1` in CMD).
+
 ```sh
 uv sync --locked
 uv run --locked web-info-extractor https://example.com/
