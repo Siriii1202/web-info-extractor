@@ -62,7 +62,15 @@ class WebInfoExtractor:
         except ValueError as error:
             raise ExtractionError(str(error)) from error
         try:
-            response = requests.get(url, timeout=self.timeout)
+            response = requests.get(
+                url,
+                headers={
+                    "User-Agent": (
+                        "WebInfoExtractor/0.1.0 (contact: luoxiruiii@outlook.com)"
+                    )
+                },
+                timeout=self.timeout,
+            )
             response.raise_for_status()
         except requests.RequestException as error:
             raise ExtractionError(f"Could not fetch {url}: {error}") from error

@@ -50,7 +50,13 @@ def test_request_uses_timeout_and_redirect_base(monkeypatch):
     get = Mock(return_value=response)
     monkeypatch.setattr(requests, "get", get)
     result = WebInfoExtractor(timeout=3).extract("https://example.com/start")
-    get.assert_called_once_with("https://example.com/start", timeout=3)
+    get.assert_called_once_with(
+        "https://example.com/start",
+        headers={
+            "User-Agent": "WebInfoExtractor/0.1.0 (contact: luoxiruiii@outlook.com)"
+        },
+        timeout=3,
+    )
     response.raise_for_status.assert_called_once_with()
     assert result == PageInfo("X", ["https://example.com/final/child"])
 
