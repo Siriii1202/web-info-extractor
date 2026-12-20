@@ -34,3 +34,14 @@ Install hooks with `uv run pre-commit install`, then verify with
 `uv run pre-commit run --all-files`. Both Ruff lint and format checks must pass
 before every commit. Keep the two required runtime libraries actively used.
 For a real-page smoke check run `uv run web-info-extractor https://example.com/`.
+
+## Packaging and delivery
+
+- Build wheel and sdist with `uv build`; keep generated distributions out of Git.
+- Verify the wheel in a separate virtual environment using tools/verify_wheel.py.
+- Dockerfile installs locked development dependencies and defaults to all pytest
+  tests. Never copy the host virtual environment into the image.
+- Build with `docker build -t web-info-extractor:0.1.0 .` and verify with
+  `docker run --rm web-info-extractor:0.1.0`.
+- .github/workflows/ci.yml checks tests and Ruff, verifies distributions and Docker,
+  and saves the python-distributions artifact. Confirm an actual successful run.

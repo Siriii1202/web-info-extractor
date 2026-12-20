@@ -7,6 +7,7 @@ authors = [
     { name = "Siriii1202", email = "luoxiruiii@outlook.com" }
 ]
 requires-python = ">=3.10"
+keywords = ["html", "web", "cli"]
 dependencies = [
     "beautifulsoup4>=4.15.0",
     "requests>=2.34.2",
@@ -14,6 +15,10 @@ dependencies = [
 
 [project.scripts]
 web-info-extractor = "web_info_extractor:main"
+
+[project.urls]
+Repository = "https://github.com/Siriii1202/web-info-extractor"
+Issues = "https://github.com/Siriii1202/web-info-extractor/issues"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]

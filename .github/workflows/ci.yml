@@ -1,0 +1,55 @@
+name: Quality and build
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.10'
+      - name: Restore locked dependencies
+        run: uv sync --locked --group dev
+      - name: Test with coverage
+        run: uv run --no-sync pytest --cov=web_info_extractor --cov-branch --cov-report=term-missing --cov-fail-under=100
+      - name: Ruff lint
+        run: uv run --no-sync ruff check .
+      - name: Ruff format
+        run: uv run --no-sync ruff format --check .
+      - name: Build wheel and sdist
+        run: uv build
+      - name: Verify wheel in isolated environment
+        shell: bash
+        run: |
+          uv venv /tmp/web-info-extractor-wheel
+          uv pip install --python /tmp/web-info-extractor-wheel/bin/python dist/*.whl
+          cd /tmp
+          /tmp/web-info-extractor-wheel/bin/python "$GITHUB_WORKSPACE/tools/verify_wheel.py"
+      - name: Save Python distributions
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-distributions
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+      - name: Build Docker image
+        run: docker build -t web-info-extractor:0.1.0 .
+      - name: Inspect Docker image
+        run: docker images web-info-extractor
+      - name: Run container tests
+        run: docker run --rm web-info-extractor:0.1.0
